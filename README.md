@@ -12,11 +12,11 @@ Load a PNG or JPG, match it to Rust's 32-colour tattoo palette, place it on the
 body, and let the app paint it in the tattoo editor by replaying ordinary mouse
 input. No memory editing, no injection, no game files, no network.
 
-> **Download the EXE:** get the latest `Rust Tattoo Painter.exe` from
+> **Download the EXE:** get the latest `rust-tattoo-painter-*.exe` from
 > [Releases](https://github.com/DuBistMutig/rust-tattoo-painter/releases) and run it directly.
 
 > **Brush setup matters:** in the tattoo editor set SIZE `0.10`, SPACING `0.01`,
-> OPACITY `1.00` before painting. A larger SIZE smears detail; a larger SPACING
+> OPACITY `1.00` before painting. A larger SIZE smears detail. A larger SPACING
 > turns strokes into dots.
 
 | What it does | Details |
@@ -29,10 +29,10 @@ input. No memory editing, no injection, no game files, no network.
 
 ## Quick Start
 
-1. Download the latest `Rust Tattoo Painter.exe` from [Releases](https://github.com/DuBistMutig/rust-tattoo-painter/releases)
+1. Download the latest `rust-tattoo-painter-*.exe` from [Releases](https://github.com/DuBistMutig/rust-tattoo-painter/releases)
    and put it in a normal folder, for example `Desktop/Rust Tattoo Painter`.
 2. Start Rust and open the tattoo editor with the colour panel and the BRUSH
-   panel visible. Borderless, windowed and fullscreen all worked in testing; if
+   panel visible. Borderless, windowed and fullscreen all worked in testing. If
    the overlay does not appear, switch to borderless or windowed.
 3. In the editor set the brush: SIZE `0.10`, SPACING `0.01`, OPACITY `1.00`.
 4. In the app click `Load image...` and pick a PNG or JPG. White and transparent
@@ -84,7 +84,7 @@ input. No memory editing, no injection, no game files, no network.
 
 | Setting | Range | What it does |
 | --- | --- | --- |
-| Detail | 1 to 4 px | Row spacing. `1` gives the finest grid and the most detail; `4` is the coarsest and fastest. |
+| Detail | 1 to 4 px | Row spacing. `1` gives the finest grid and the most detail. `4` is the coarsest and fastest. |
 | Input speed | 1 to 50 ms | Delay between mouse events. `1 ms` is the fastest and works at high frame rates. Raise it if strokes break apart or join: `8 ms` at 144+ FPS, `16 ms` at 60+, `32 ms` as a safe fallback. |
 | Drag step | 3, 6 or 12 px | Pointer pixels per mouse event while a stroke is drawn. `3 px` follows curves closely, `6 px` is balanced, `12 px` is fastest but cuts corners and can break lines on curves. |
 
@@ -111,7 +111,7 @@ Larger SIZE smears detail. Larger SPACING turns strokes into dots.
 - Keep the camera, the model pose and the placement unchanged during a run.
 - White and transparent pixels are left as bare skin.
 - The app never clicks Save Changes. Check the result and save it yourself.
-- Press F10 again while paused to abort; F8 starts over from the first stroke.
+- Press F10 again while paused to abort. F8 starts over from the first stroke.
 
 ## Safety
 
