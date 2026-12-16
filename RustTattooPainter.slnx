@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RustTattooPainter.App/RustTattooPainter.App.csproj" />
+    <Project Path="src/RustTattooPainter.Core/RustTattooPainter.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RustTattooPainter.Core.Tests/RustTattooPainter.Core.Tests.csproj" />
+  </Folder>
+</Solution>

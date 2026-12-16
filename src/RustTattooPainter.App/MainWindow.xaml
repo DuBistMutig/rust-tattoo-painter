@@ -1,0 +1,281 @@
+<Window x:Class="RustTattooPainter.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RustTattooPainter.App"
+        Title="{x:Static local:Texts.AppTitle}"
+        Icon="pack://application:,,,/app.ico"
+        Height="920"
+        Width="1200"
+        MinHeight="760"
+        MinWidth="1020"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        StateChanged="OnWindowStateChanged"
+        Background="{StaticResource WindowBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="13">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource PanelBrush}"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <TextBlock Text="{x:Static local:Texts.AppTitle}"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="SaveDesignButton"
+                            Content="{x:Static local:Texts.SaveDesign}"
+                            Style="{StaticResource QuietButton}"
+                            Height="28"
+                            FontSize="12"
+                            Margin="0,0,4,0"
+                            VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="OnSaveDesignClick" />
+                    <Button x:Name="LoadDesignButton"
+                            Content="{x:Static local:Texts.LoadDesign}"
+                            Style="{StaticResource QuietButton}"
+                            Height="28"
+                            FontSize="12"
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="OnLoadDesignClick" />
+                    <Border Width="1"
+                            Height="20"
+                            Background="{StaticResource PanelBorderBrush}"
+                            VerticalAlignment="Center"
+                            Margin="0,0,2,0" />
+                    <Button x:Name="MinimizeButton"
+                            Style="{StaticResource WindowButton}"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="OnMinimizeClick">
+                        <Path Data="M 0 5 L 10 5"
+                              Stroke="{StaticResource PrimaryTextBrush}"
+                              StrokeThickness="1.2" />
+                    </Button>
+                    <Button x:Name="MaximizeButton"
+                            Style="{StaticResource WindowButton}"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="OnMaximizeClick">
+                        <Grid Width="10" Height="10">
+                            <Path x:Name="MaximizeGlyph"
+                                  Data="M 0.5 0.5 L 9.5 0.5 L 9.5 9.5 L 0.5 9.5 Z"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="1.1" />
+                            <Path x:Name="RestoreGlyph"
+                                  Data="M 0.5 3.5 L 6.5 3.5 L 6.5 9.5 L 0.5 9.5 Z M 3.5 0.5 L 9.5 0.5 L 9.5 6.5 L 3.5 6.5 Z"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="1.1"
+                                  Visibility="Collapsed" />
+                        </Grid>
+                    </Button>
+                    <Button x:Name="CloseButton"
+                            Style="{StaticResource CloseWindowButton}"
+                            WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="OnCloseClick">
+                        <Path Data="M 0.5 0.5 L 9.5 9.5 M 9.5 0.5 L 0.5 9.5"
+                              Stroke="{StaticResource PrimaryTextBrush}"
+                              StrokeThickness="1.2" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,14,20,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="392" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,14,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="{x:Static local:Texts.PreviewLabel}" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                        <Border Grid.Row="1" Background="{StaticResource CanvasBrush}" CornerRadius="6">
+                            <Grid>
+                                <Image x:Name="PreviewImage" Stretch="Uniform" Margin="8" />
+                                <TextBlock x:Name="PreviewPlaceholder"
+                                           Text="{x:Static local:Texts.PreviewPlaceholder}"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="0" Margin="0,0,0,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <StackPanel Margin="14,12,14,12">
+                                <TextBlock Text="{x:Static local:Texts.SectionImage}" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                                <Button x:Name="LoadImageButton" Content="{x:Static local:Texts.LoadImage}" Click="OnLoadImageClick" HorizontalAlignment="Stretch" />
+                                <TextBlock Text="{x:Static local:Texts.ModeLabel}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="ModeComboBox" SelectionChanged="OnModeChanged">
+                                    <ComboBoxItem Content="{x:Static local:Texts.ModeColour}" />
+                                    <ComboBoxItem Content="{x:Static local:Texts.ModeLineArt}" />
+                                    <ComboBoxItem Content="{x:Static local:Texts.ModePhoto}" />
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource PanelBorderBrush}" />
+
+                            <StackPanel Margin="14,12,14,12">
+                                <TextBlock Text="{x:Static local:Texts.SectionPalette}" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                                <Button x:Name="CalibrateButton" Content="{x:Static local:Texts.CalibratePalette}" Click="OnCalibrateClick" HorizontalAlignment="Stretch" />
+                                <TextBlock x:Name="PaletteStatusText"
+                                           Text="{x:Static local:Texts.PaletteStatusInitial}"
+                                           Style="{StaticResource ValueText}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource PanelBorderBrush}" />
+
+                            <StackPanel Margin="14,12,14,12">
+                                <TextBlock Text="{x:Static local:Texts.SectionPlace}" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                                <Button x:Name="PlaceButton" Content="{x:Static local:Texts.PlaceOnBody}" Click="OnPlaceClick" HorizontalAlignment="Stretch" />
+                                <Button x:Name="DryRunButton"
+                                        Content="{x:Static local:Texts.DryRun}"
+                                        Style="{StaticResource QuietButton}"
+                                        Click="OnDryRunClick"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,6,0,0" />
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource PanelBorderBrush}" />
+
+                            <StackPanel Margin="14,12,14,12">
+                                <TextBlock Text="{x:Static local:Texts.SectionPaint}" Style="{StaticResource SectionLabel}" Margin="0,0,0,10" />
+                                <TextBlock Text="{x:Static local:Texts.DetailLabel}" Style="{StaticResource FieldLabel}" Margin="0,0,0,3" />
+                                <Slider x:Name="DetailSlider"
+                                        Minimum="1"
+                                        Maximum="4"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        ValueChanged="OnSliderChanged" />
+                                <TextBlock x:Name="DetailValueText" Style="{StaticResource ValueText}" />
+
+                                <TextBlock Text="{x:Static local:Texts.InputSpeedLabel}" Style="{StaticResource FieldLabel}" />
+                                <Slider x:Name="SpeedSlider"
+                                        Minimum="1"
+                                        Maximum="50"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        ValueChanged="OnSliderChanged" />
+                                <TextBlock x:Name="SpeedValueText" Style="{StaticResource ValueText}" />
+
+                                <Expander Header="{x:Static local:Texts.AdvancedSettings}" Margin="0,10,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{x:Static local:Texts.ThresholdLabel}"
+                                                   Style="{StaticResource FieldLabel}"
+                                                   Margin="0,0,0,3" />
+                                        <Slider x:Name="ThresholdSlider"
+                                                Minimum="0.30"
+                                                Maximum="0.85"
+                                                TickFrequency="0.05"
+                                                IsSnapToTickEnabled="True"
+                                                ValueChanged="OnSliderChanged" />
+                                        <TextBlock x:Name="ThresholdValueText" Style="{StaticResource ValueText}" />
+                                        <TextBlock Text="{x:Static local:Texts.DragStepLabel}" Style="{StaticResource FieldLabel}" />
+                                        <ComboBox x:Name="DragStepComboBox" SelectionChanged="OnDragStepChanged">
+                                            <ComboBoxItem Content="{x:Static local:Texts.DragStepCurves}" />
+                                            <ComboBoxItem Content="{x:Static local:Texts.DragStepBalanced}" />
+                                            <ComboBoxItem Content="{x:Static local:Texts.DragStepFast}" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    BorderBrush="{StaticResource PanelBorderBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="0,12,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock x:Name="EstimateText"
+                                   Text="{x:Static local:Texts.EstimatePlaceholder}"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   Typography.NumeralAlignment="Tabular" />
+                        <TextBlock x:Name="EstimateDetailText"
+                                   Text="{x:Static local:Texts.EstimateDetailPlaceholder}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="PauseButton" Content="{x:Static local:Texts.Pause}" Click="OnPauseClick" />
+                        <Button x:Name="ResumeButton" Content="{x:Static local:Texts.Resume}" Margin="8,0,0,0" Click="OnResumeClick" />
+                        <Button x:Name="PaintButton"
+                                Content="{x:Static local:Texts.Paint}"
+                                Style="{StaticResource PrimaryButton}"
+                                Width="220"
+                                Height="40"
+                                FontSize="14"
+                                Margin="12,0,0,0"
+                                Click="OnPaintClick" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    BorderBrush="{StaticResource PanelBorderBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="0,10,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="76" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{x:Static local:Texts.LogLabel}" Style="{StaticResource SectionLabel}" Margin="0,0,0,6" />
+                    <TextBox Grid.Row="1"
+                             x:Name="LogBox"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Disabled" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.RowSpan="2"
+                BorderBrush="{StaticResource PanelBorderBrush}"
+                BorderThickness="1"
+                IsHitTestVisible="False" />
+    </Grid>
+</Window>

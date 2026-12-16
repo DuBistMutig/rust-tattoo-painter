@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>Rust Tattoo Painter</AssemblyName>
+    <AssemblyTitle>Rust Tattoo Painter</AssemblyTitle>
+    <Product>Rust Tattoo Painter</Product>
+    <Company>DuBistMutig</Company>
+    <Copyright>Copyright (c) 2026 DuBistMutig</Copyright>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace>RustTattooPainter.App</RootNamespace>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RustTattooPainter.Core\RustTattooPainter.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>
